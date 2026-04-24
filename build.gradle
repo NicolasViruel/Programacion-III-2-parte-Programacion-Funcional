@@ -1,0 +1,25 @@
+plugins {
+    id 'java'
+}
+
+group = 'ar.edu.tup.programacion3'
+version = '1.0-SNAPSHOT'
+
+// Sin toolchain fijo: evita "Cannot find a Java installation... 17" si solo tenés otro JDK (ej. 21).
+// El bytecode sigue siendo compatible con Java 17 (--release 17).
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+}
+
+repositories {
+    mavenCentral()
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
